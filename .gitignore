@@ -23,6 +23,8 @@ yarn-error.log*
 pnpm-debug.log*
 .logs/
 *.log
+data/db.backup.json
+data/*.tmp
 
 # OS & Editor
 .DS_Store

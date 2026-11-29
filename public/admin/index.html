@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAJ PIPE PAPAD | Admin CMS Dashboard</title>
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/css/cms.css">
+</head>
+<body>
+
+<!-- Login Overlay -->
+<div id="loginOverlay" style="position: fixed; inset: 0; background: #072219; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: #fff; width: min(440px, 94%); padding: 36px; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.4);">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <div style="width: 54px; height: 54px; background: #075b3c; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 26px; margin: 0 auto 12px;">🌿</div>
+      <h2 style="margin: 0; font-size: 22px; color: #063c2d;">RAJ PIPE PAPAD</h2>
+      <p style="margin: 4px 0 0; color: #677b73; font-size: 13.5px;">Centralized Admin CMS Portal</p>
+    </div>
+
+    <div id="loginError" style="display: none; background: #fde8e8; color: #d93838; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; font-weight: 600;"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" class="form-control" placeholder="admin@rajpipepapad.com" value="admin@rajpipepapad.com" required>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 22px;">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" value="Admin@12345" required>
+        <small style="color: #677b73; font-size: 11px; margin-top: 4px;">Default setup credentials pre-filled.</small>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; justify-content: center;">Sign In to CMS</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="/" style="color: #075b3c; font-size: 13px; font-weight: 600;">← Back to Public Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Admin Layout -->
+<div class="admin-layout" id="adminApp">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+          RAJ PIPE PAPAD
+          <small>ADMIN CMS</small>
+        </div>
+      </div>
+      <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <div class="nav-item active" data-tab="dashboard">
+        <span class="icon">📊</span>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="nav-section-title">Content & Products</div>
+      <div class="nav-item" data-tab="pages">
+        <span class="icon">✏️</span>
+        <span>Page Content CMS</span>
+      </div>
+      <div class="nav-item" data-tab="products">
+        <span class="icon">🍟</span>
+        <span>Products Catalogue</span>
+      </div>
+      <div class="nav-item" data-tab="media">
+        <span class="icon">🖼</span>
+        <span>Media Library</span>
+      </div>
+
+      <div class="nav-section-title">Leads & Sales</div>
+      <div class="nav-item" data-tab="enquiries">
+        <span class="icon">📨</span>
+        <span>Customer Quotes</span>
+      </div>
+
+      <div class="nav-section-title">Configuration</div>
+      <div class="nav-item" data-tab="seo">
+        <span class="icon">🔍</span>
+        <span>SEO & Metadata</span>
+      </div>
+      <div class="nav-item" data-tab="settings">
+        <span class="icon">⚙️</span>
+        <span>Website Settings</span>
+      </div>
+      <div class="nav-item" data-tab="users">
+        <span class="icon">👥</span>
+        <span>Team & Permissions</span>
+      </div>
+      <div class="nav-item" data-tab="notifications">
+        <span class="icon">🔔</span>
+        <span>Notifications</span>
+      </div>
+      <div class="nav-item" data-tab="audit">
+        <span class="icon">📜</span>
+        <span>Audit Logs</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-snippet">
+        <div class="user-avatar" id="currentUserAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="currentUserName">Admin</span>
+          <span class="user-role" id="currentUserRole">admin</span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()" title="Sign Out">⏻</button>
+    </div>
+  </aside>
+
+  <!-- Main View -->
+  <div class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle menu">☰</button>
+        <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
+      </div>
+
+      <div class="topbar-right">
+        <a href="/" target="_blank" class="view-site-link">
+          <span>🌐</span> View Public Site ↗
+        </a>
+
+        <button class="notif-bell-btn" onclick="switchTab('notifications')" title="Notifications">
+          <span>🔔</span>
+          <span class="notif-badge" id="topbarNotifBadge" style="display: none;">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Content View Container -->
+    <main class="admin-content" id="adminContentView">
+      <!-- Injected dynamically by cms.js -->
+    </main>
+  </div>
+</div>
+
+<!-- Product Add/Edit Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="productModalTitle">Add New Product</h3>
+      <button class="modal-close-btn" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="productId">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Product Name *</label>
+          <input class="form-control" id="productName" required placeholder="e.g. Pipe / Bhindi Papad">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input class="form-control" id="productCategory" placeholder="e.g. Hollow Fryums">
+        </div>
+        <div class="form-group">
+          <label>Art Emoji (or Icon)</label>
+          <input class="form-control" id="productEmoji" placeholder="🟡🟥🟡">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Custom Image URL (Optional - leaves empty to use emoji)</label>
+          <input class="form-control" id="productImageUrl" placeholder="/uploads/... or https://...">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Short Description</label>
+          <textarea class="form-control" id="productShortDesc" placeholder="Brief summary for product card"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Shapes</label>
+          <input class="form-control" id="productShapes" placeholder="e.g. Pipe, Star, Flower">
+        </div>
+        <div class="form-group">
+          <label>Available Colors</label>
+          <input class="form-control" id="productColors" placeholder="e.g. Yellow, Red, Rainbow">
+        </div>
+        <div class="form-group">
+          <label>Pack Sizes</label>
+          <input class="form-control" id="productPackSizes" placeholder="e.g. 10 kg, 20 kg bulk bags">
+        </div>
+        <div class="form-group">
+          <label>Minimum Order Quantity (MOQ)</label>
+          <input class="form-control" id="productMoq" placeholder="e.g. 50 kg">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select class="form-control" id="productStatus">
+            <option value="published">Published</option>
+            <option value="draft">Draft (Hidden)</option>
+          </select>
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 24px;">
+          <input type="checkbox" id="productFeatured" style="width: 18px; height: 18px;">
+          <label for="productFeatured" style="margin: 0; cursor: pointer;">Feature as Wholesale Bestseller</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveProductForm()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Enquiry Detail Review Modal -->
+<div class="modal-overlay" id="enquiryDetailModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Review Customer Enquiry</h3>
+      <button class="modal-close-btn" onclick="closeModal('enquiryDetailModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="viewEnqId">
+      <div style="background: #f7faf7; border: 1px solid var(--admin-border); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+        <div style="font-size: 18px; font-weight: 800; color: var(--admin-dark); margin-bottom: 4px;" id="viewEnqName"></div>
+        <div style="color: var(--admin-primary); font-weight: 700; margin-bottom: 12px;" id="viewEnqPhone"></div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px;">
+          <div><strong>Business:</strong> <span id="viewEnqBusiness"></span></div>
+          <div><strong>Delivery City:</strong> <span id="viewEnqCity"></span></div>
+          <div><strong>Product Requested:</strong> <span id="viewEnqProduct"></span></div>
+          <div><strong>Quantity:</strong> <span id="viewEnqQuantity"></span></div>
+          <div style="grid-column: 1 / -1;"><strong>Packaging:</strong> <span id="viewEnqPackaging"></span></div>
+          <div style="grid-column: 1 / -1;"><strong>Customer Note:</strong> <span id="viewEnqMessage"></span></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select class="form-control" id="viewEnqStatus">
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed / Dispatched</option>
+          <option value="Archived">Archived</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Internal Administrator Notes</label>
+        <textarea class="form-control" id="viewEnqNotes" placeholder="Record customer communication, quoted price, transport details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between;">
+      <a class="btn-primary" id="viewEnqWaBtn" href="#" target="_blank" rel="noopener">Open in WhatsApp ↗</a>
+      <div>
+        <button class="btn-secondary" onclick="closeModal('enquiryDetailModal')">Close</button>
+        <button class="btn-primary" onclick="saveEnquiryStatus()">Update Status</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add Team Member</h3>
+      <button class="modal-close-btn" onclick="closeModal('userModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input class="form-control" id="newUserName" required placeholder="e.g. Sales Manager">
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input class="form-control" id="newUserEmail" type="email" required placeholder="sales@rajpipepapad.com">
+      </div>
+      <div class="form-group">
+        <label>Initial Password *</label>
+        <input class="form-control" id="newUserPassword" type="password" required placeholder="Min 6 characters">
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select class="form-control" id="newUserRole">
+          <option value="editor">Editor (Can manage content, products, enquiries)</option>
+          <option value="admin">Administrator (Full permissions)</option>
+          <option value="viewer">Viewer (Read-only access)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveNewUser()">Create Member</button>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/js/cms.js"></script>
+</body>
+</html>

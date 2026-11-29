@@ -244,3 +244,53 @@ test('11. Notifications management', async () => {
   });
   assert.equal(markAllRes.status, 200);
 });
+
+test('12. Footer Section CMS Update', async () => {
+  const footerRes = await request('/api/cms/content/footer', {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${authToken}` },
+    body: {
+      about: 'Updated wholesale fryums manufacturing text.',
+      address: 'Barbigha, Sheikhpura, Bihar - 811101',
+      phone: '+91 78709 82804',
+      email: 'sales@rajpipepapad.com',
+      copyright: 'RAJ PIPE PAPAD'
+    }
+  });
+  assert.equal(footerRes.status, 200);
+  assert.equal(footerRes.json.success, true);
+  assert.equal(footerRes.json.data.email, 'sales@rajpipepapad.com');
+});
+
+test('13. Product Reorder & Social Settings Update', async () => {
+  // Reorder test
+  const prodsRes = await request('/api/products', {
+    headers: { Authorization: `Bearer ${authToken}` }
+  });
+  assert.equal(prodsRes.status, 200);
+  const ids = prodsRes.json.data.map(p => p.id);
+  const reversedIds = [...ids].reverse();
+
+  const reorderRes = await request('/api/products/reorder', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${authToken}` },
+    body: { orderIds: reversedIds }
+  });
+  assert.equal(reorderRes.status, 200);
+  assert.equal(reorderRes.json.success, true);
+
+  // Settings with social links
+  const settingsRes = await request('/api/settings/general', {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${authToken}` },
+    body: {
+      siteName: 'RAJ PIPE PAPAD',
+      socialLinks: {
+        facebook: 'https://facebook.com/rajpipepapad',
+        instagram: 'https://instagram.com/rajpipepapad'
+      }
+    }
+  });
+  assert.equal(settingsRes.status, 200);
+  assert.equal(settingsRes.json.data.socialLinks.facebook, 'https://facebook.com/rajpipepapad');
+});

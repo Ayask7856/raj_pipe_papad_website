@@ -770,6 +770,33 @@ footer {
   margin-top: 16px;
 }
 
+/* Skeleton Loading & Empty States */
+.skeleton {
+  background: linear-gradient(90deg, #f0f3ee 25%, #e4eae1 50%, #f0f3ee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-lg);
+  background: #fafbfa;
+}
+
+.empty-state h3 {
+  color: var(--deep);
+  margin: 10px 0 6px;
+}
+
 /* Toast Notification for Public Site */
 #toastContainer {
   position: fixed;

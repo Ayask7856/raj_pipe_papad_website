@@ -155,7 +155,19 @@
     }
 
     // Footer info
-    if (settings) {
+    if (content.footer) {
+      const footerAboutEl = document.querySelector('.footer-about-text');
+      if (footerAboutEl && content.footer.about) footerAboutEl.textContent = content.footer.about;
+      const footerPhone = document.querySelector('.footer-phone');
+      if (footerPhone && content.footer.phone) footerPhone.textContent = `WhatsApp / Phone: ${content.footer.phone}`;
+      const footerAddress = document.querySelector('.footer-address');
+      if (footerAddress && content.footer.address) footerAddress.textContent = content.footer.address;
+      const footerEmail = document.querySelector('.footer-email');
+      if (footerEmail && content.footer.email) {
+        footerEmail.textContent = `Email: ${content.footer.email}`;
+        footerEmail.href = `mailto:${content.footer.email}`;
+      }
+    } else if (settings) {
       const footerPhone = document.querySelector('.footer-phone');
       if (footerPhone && settings.phone) {
         footerPhone.textContent = `WhatsApp / Phone: ${settings.phone}`;

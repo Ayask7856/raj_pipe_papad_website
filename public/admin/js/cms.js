@@ -389,6 +389,7 @@
             <button class="btn-secondary btn-sm" onclick="showSectionForm('bulkForm')">Bulk Orders Section</button>
             <button class="btn-secondary btn-sm" onclick="showSectionForm('whyUsForm')">Why Us Cards</button>
             <button class="btn-secondary btn-sm" onclick="showSectionForm('distributorForm')">Distributor Banner</button>
+            <button class="btn-secondary btn-sm" onclick="showSectionForm('footerForm')">Footer Information</button>
           </div>
 
           <!-- Hero Section Form -->
@@ -533,6 +534,34 @@
             </div>
             <button type="button" class="btn-primary" style="margin-top: 12px;" onclick="saveSection('distributor')">Save Distributor Banner</button>
           </form>
+
+          <!-- Footer Information Form -->
+          <form id="footerForm" class="content-section-form" style="display: none;">
+            <h4 style="margin: 0 0 16px; color: var(--admin-dark);">Footer Information & Contact</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label>Footer About Paragraph</label>
+                <textarea class="form-control" id="footerAbout">${escapeHtml(content.footer?.about || 'Wholesale and bulk enquiries for fryums and bhindi papad. Barbigha, Bihar, India.')}</textarea>
+              </div>
+              <div class="form-group">
+                <label>Factory Address Line</label>
+                <input class="form-control" id="footerAddress" value="${escapeHtml(content.footer?.address || 'Barbigha, Bihar, India')}">
+              </div>
+              <div class="form-group">
+                <label>Phone / WhatsApp Contact</label>
+                <input class="form-control" id="footerPhone" value="${escapeHtml(content.footer?.phone || '+91 78709 82804')}">
+              </div>
+              <div class="form-group">
+                <label>Business Email</label>
+                <input class="form-control" id="footerEmail" value="${escapeHtml(content.footer?.email || 'contact@rajpipepapad.com')}">
+              </div>
+              <div class="form-group">
+                <label>Copyright Note</label>
+                <input class="form-control" id="footerCopyright" value="${escapeHtml(content.footer?.copyright || 'RAJ PIPE PAPAD. All rights reserved.')}">
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="margin-top: 12px;" onclick="saveSection('footer')">Save Footer Section</button>
+          </form>
         </div>
       </div>
     `;
@@ -578,6 +607,14 @@
         title: document.getElementById('distTitle').value,
         description: document.getElementById('distDescription').value,
         ctaText: document.getElementById('distCta').value
+      };
+    } else if (section === 'footer') {
+      payload = {
+        about: document.getElementById('footerAbout').value,
+        address: document.getElementById('footerAddress').value,
+        phone: document.getElementById('footerPhone').value,
+        email: document.getElementById('footerEmail').value,
+        copyright: document.getElementById('footerCopyright').value
       };
     }
 
@@ -674,7 +711,15 @@
             <tbody>
               ${products.map((p, idx) => `
                 <tr>
-                  <td><strong>#${p.order || idx + 1}</strong></td>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <strong>#${p.order || idx + 1}</strong>
+                      <div style="display: flex; flex-direction: column; gap: 2px;">
+                        <button type="button" style="border:none; background:#eee; cursor:pointer; font-size:10px; padding:2px 5px; border-radius:3px;" title="Move up" onclick="reorderProduct(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
+                        <button type="button" style="border:none; background:#eee; cursor:pointer; font-size:10px; padding:2px 5px; border-radius:3px;" title="Move down" onclick="reorderProduct(${idx}, 1)" ${idx === products.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
+                      </div>
+                    </div>
+                  </td>
                   <td>
                     <div style="width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; background: ${p.artBg || '#eee'}; font-size: 20px;">
                       ${p.imageUrl ? `<img src="${p.imageUrl}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">` : p.artEmoji || '🥣'}
@@ -777,6 +822,28 @@
     const { ok } = await api(`/api/products/${id}`, { method: 'DELETE' });
     if (ok) {
       showToast('Product deleted.', 'success');
+      renderProductsCMS(document.getElementById('adminContentView'));
+      notifyWebsiteUpdate();
+    }
+  };
+
+  window.reorderProduct = async function(index, direction) {
+    const newIdx = index + direction;
+    if (newIdx < 0 || newIdx >= state.products.length) return;
+
+    const list = [...state.products];
+    const temp = list[index];
+    list[index] = list[newIdx];
+    list[newIdx] = temp;
+
+    const orderIds = list.map(p => p.id);
+    const { ok } = await api('/api/products/reorder', {
+      method: 'POST',
+      body: JSON.stringify({ orderIds })
+    });
+
+    if (ok) {
+      showToast('Products reordered.', 'success');
       renderProductsCMS(document.getElementById('adminContentView'));
       notifyWebsiteUpdate();
     }
@@ -1152,6 +1219,25 @@
               <label>Copyright Disclaimer</label>
               <input class="form-control" id="setDisclaimer" value="${escapeHtml(settings.disclaimer || '')}">
             </div>
+            <div class="form-group" style="grid-column: 1 / -1; margin-top: 10px;">
+              <h4 style="margin: 0 0 10px; color: var(--admin-dark);">Social Media Links</h4>
+            </div>
+            <div class="form-group">
+              <label>Facebook URL</label>
+              <input class="form-control" id="setFb" placeholder="https://facebook.com/..." value="${escapeHtml(settings.socialLinks?.facebook || '')}">
+            </div>
+            <div class="form-group">
+              <label>Instagram URL</label>
+              <input class="form-control" id="setInsta" placeholder="https://instagram.com/..." value="${escapeHtml(settings.socialLinks?.instagram || '')}">
+            </div>
+            <div class="form-group">
+              <label>YouTube URL</label>
+              <input class="form-control" id="setYt" placeholder="https://youtube.com/..." value="${escapeHtml(settings.socialLinks?.youtube || '')}">
+            </div>
+            <div class="form-group">
+              <label>LinkedIn URL</label>
+              <input class="form-control" id="setLinkedin" placeholder="https://linkedin.com/..." value="${escapeHtml(settings.socialLinks?.linkedin || '')}">
+            </div>
           </div>
           <button class="btn-primary" style="margin-top: 14px;" onclick="saveGeneralSettings()">Save Settings</button>
         </div>
@@ -1167,7 +1253,13 @@
       email: document.getElementById('setEmail').value.trim(),
       address: document.getElementById('setAddress').value.trim(),
       businessHours: document.getElementById('setHours').value.trim(),
-      disclaimer: document.getElementById('setDisclaimer').value.trim()
+      disclaimer: document.getElementById('setDisclaimer').value.trim(),
+      socialLinks: {
+        facebook: document.getElementById('setFb').value.trim(),
+        instagram: document.getElementById('setInsta').value.trim(),
+        youtube: document.getElementById('setYt').value.trim(),
+        linkedin: document.getElementById('setLinkedin').value.trim()
+      }
     };
 
     const { ok } = await api('/api/settings/general', {

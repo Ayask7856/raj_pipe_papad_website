@@ -9,10 +9,8 @@
     "googleMapsUrl": "https://maps.google.com/?q=Barbigha+Bihar",
     "businessHours": "Mon - Sat: 9:00 AM - 7:00 PM",
     "socialLinks": {
-      "facebook": "https://facebook.com",
-      "instagram": "https://instagram.com",
-      "youtube": "https://youtube.com",
-      "whatsapp": "https://wa.me/917870982804"
+      "facebook": "https://facebook.com/rajpipepapad",
+      "instagram": "https://instagram.com/rajpipepapad"
     },
     "brandEmoji": "🌿",
     "footerAbout": "Wholesale and bulk enquiries for fryums and bhindi papad. Manufactured with quality ingredients in Barbigha, Bihar. Bulk orders shipped across India.",
@@ -190,6 +188,13 @@
       "title": "Interested in becoming a distributor?",
       "description": "Share your business details, target district and expected monthly demand. Contact us to discuss availability and terms.",
       "ctaText": "Enquire for Distributorship ↗"
+    },
+    "footer": {
+      "about": "Updated wholesale fryums manufacturing text.",
+      "address": "Barbigha, Sheikhpura, Bihar - 811101",
+      "phone": "+91 78709 82804",
+      "email": "sales@rajpipepapad.com",
+      "copyright": "RAJ PIPE PAPAD"
     }
   },
   "products": [
@@ -210,7 +215,7 @@
       "priceRate": "Wholesale rate on enquiry",
       "status": "published",
       "featured": true,
-      "order": 1,
+      "order": 3,
       "createdAt": "2026-11-29T16:01:10.516Z"
     },
     {
@@ -250,7 +255,7 @@
       "priceRate": "Wholesale rate on enquiry",
       "status": "published",
       "featured": true,
-      "order": 3,
+      "order": 1,
       "createdAt": "2026-11-29T16:01:10.516Z"
     }
   ],
@@ -263,12 +268,28 @@
       "passwordHash": "$2b$10$OhkUJ/B1c0iHEvZGtXib3.Snwuqlz2MnnaY2y9GoXZwJc/tSNRzCO",
       "status": "active",
       "avatar": "",
-      "lastLogin": "2026-11-29T16:08:39.285Z",
+      "lastLogin": "2026-11-29T16:18:50.405Z",
       "createdAt": "2026-11-29T16:01:10.516Z",
-      "updatedAt": "2026-11-29T16:08:39.285Z"
+      "updatedAt": "2026-11-29T16:18:50.405Z"
     }
   ],
   "enquiries": [
+    {
+      "id": "enq-1795969130074",
+      "name": "Ramesh Gupta",
+      "phone": "+91 98765 43210",
+      "business": "Gupta Traders",
+      "city": "Muzaffarpur, Bihar",
+      "product": "Pipe / Bhindi Papad",
+      "quantity": "501–1,000 kg",
+      "packaging": "Loose bulk packaging",
+      "message": "Need 1 tonne bulk shipment to Muzaffarpur.",
+      "status": "Contacted",
+      "source": "Website Bulk Enquiry",
+      "adminNotes": "Spoke with Ramesh. Rates shared on WhatsApp.",
+      "createdAt": "2026-11-29T16:18:50.074Z",
+      "updatedAt": "2026-11-29T16:18:50.496Z"
+    },
     {
       "id": "enq-1795968518956",
       "name": "Ramesh Gupta",
@@ -345,6 +366,15 @@
   ],
   "notifications": [
     {
+      "id": "notif-1795969130074",
+      "title": "New Enquiry: Ramesh Gupta",
+      "message": "Ramesh Gupta from Muzaffarpur, Bihar requested quotation for Pipe / Bhindi Papad (501–1,000 kg).",
+      "read": true,
+      "type": "enquiry",
+      "link": "/admin#enquiries",
+      "createdAt": "2026-11-29T16:18:50.074Z"
+    },
+    {
       "id": "notif-1795968518957",
       "title": "New Enquiry: Ramesh Gupta",
       "message": "Ramesh Gupta from Muzaffarpur, Bihar requested quotation for Pipe / Bhindi Papad (501–1,000 kg).",
@@ -382,6 +412,69 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud-1795969130583",
+      "action": "UPDATE_SETTINGS",
+      "module": "Website Settings",
+      "user": "admin@rajpipepapad.com",
+      "details": "Updated general website configuration",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.583Z"
+    },
+    {
+      "id": "aud-1795969130557",
+      "action": "UPDATE_CONTENT_SECTION",
+      "module": "CMS Content",
+      "user": "admin@rajpipepapad.com",
+      "details": "Updated section: footer",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.557Z"
+    },
+    {
+      "id": "aud-1795969130499",
+      "action": "UPDATE_ENQUIRY",
+      "module": "Enquiries",
+      "user": "admin@rajpipepapad.com",
+      "details": "Updated enquiry enq-1795969130074 (Status: Contacted)",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.499Z"
+    },
+    {
+      "id": "aud-1795969130482",
+      "action": "DELETE_PRODUCT",
+      "module": "Products",
+      "user": "admin@rajpipepapad.com",
+      "details": "Deleted product: Test Triangle Fryums Updated (prod-1795969130451)",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.482Z"
+    },
+    {
+      "id": "aud-1795969130469",
+      "action": "UPDATE_PRODUCT",
+      "module": "Products",
+      "user": "admin@rajpipepapad.com",
+      "details": "Updated product: Test Triangle Fryums Updated (prod-1795969130451)",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.469Z"
+    },
+    {
+      "id": "aud-1795969130454",
+      "action": "CREATE_PRODUCT",
+      "module": "Products",
+      "user": "admin@rajpipepapad.com",
+      "details": "Created product: Test Triangle Fryums (prod-1795969130451)",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.454Z"
+    },
+    {
+      "id": "aud-1795969130418",
+      "action": "USER_LOGIN",
+      "module": "Auth",
+      "user": "admin@rajpipepapad.com",
+      "details": "User logged in successfully",
+      "ip": "::1",
+      "createdAt": "2026-11-29T16:18:50.418Z"
+    },
     {
       "id": "aud-1795968519367",
       "action": "UPDATE_ENQUIRY",
